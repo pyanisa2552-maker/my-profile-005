@@ -1,96 +1,241 @@
 <!DOCTYPE html>
-<html lang="th">
+<html lang="th" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>my profile - ญานิศา โรยนรินทร์</title>
+    <title>My Profile - ญานิศา โรยนรินทร์</title>
     <link rel="stylesheet" href="style.css" />
     <script src="script.js" defer></script>
   </head>
   <body>
-    <!-- Header & Nav Menu -->
+    <!-- Header & Navigation -->
     <header class="navbar">
-      <div class="logo">My Profile</div>
+      <div class="logo">🌸 My Profile</div>
       <nav>
         <ul class="nav-links">
           <li><a href="#about">About Me</a></li>
           <li><a href="#skills">Skills</a></li>
           <li><a href="#projects">Projects</a></li>
+          <li><a href="#estimator">ประมาณการราคา</a></li>
+          <li><a href="#contact">ติดต่อเรา</a></li>
         </ul>
       </nav>
+      <button id="themeToggle" class="theme-btn" title="เปลี่ยนธีม มืด/สว่าง">🌙 โหมดมืด</button>
     </header>
 
     <main class="container">
-      <!-- Section: About Me (นำการ์ดโปรไฟล์เดิมมาไว้ที่นี่) -->
-      <section id="about" class="profile-card">
-        <center>
-          <img class="photo" src="Photo/S__8011782.jpg" alt="รูปโปรไฟล์" />
-        </center>
-        <h1>my profile</h1>
-        <p>ชื่อ-นามสกุล: <span id="fullname">ญานิศา โรยนรินทร์</span></p>
-        <p>ชื่อเล่น: <span id="nickname">ภู่</span></p>
-        <p>รหัสประจำตัว: <span id="studentID">68219010005</span></p>
+      <!-- ข้อความต้อนรับแบบ Dynamic Banner -->
+      <div class="welcome-banner" id="welcomeBanner">
+        <span id="welcomeMessage">ยินดีต้อนรับเข้าสู่เว็บไซต์ Portfolio ของฉัน!</span>
+      </div>
 
-        <div class="motto">
-          <h2>คติประจำใจ</h2>
-          <p id="motto">คิดบวกไว้ก่อน</p>
+      <!-- Section: About Me -->
+      <section id="about" class="profile-card">
+        <div class="photo-container">
+          <img class="photo" src="Photo/S__8011782.jpg" alt="รูปโปรไฟล์ ญานิศา โรยนรินทร์" />
+        </div>
+        <h1>My Profile</h1>
+        <div class="info-group">
+          <p><strong>ชื่อ-นามสกุล:</strong> <span id="fullname">ญานิศา โรยนรินทร์</span></p>
+          <p><strong>ชื่อเล่น:</strong> <span id="nickname">ภู่</span></p>
+          <p><strong>รหัสประจำตัว:</strong> <span id="studentID">68219010005</span></p>
         </div>
 
-        <button id="greetingBtn">ทักทาย</button>
-        <p id="greetingMessage">ยินดีต้อนรับเข้าสู่โปรไฟล์ของภู่</p>
+        <div class="motto">
+          <h3>💡 คติประจำใจ</h3>
+          <p id="motto">"คิดบวกไว้ก่อน"</p>
+        </div>
+
+        <div class="greeting-action">
+          <button id="greetingBtn" class="btn-primary">กดทักทาย</button>
+          <p id="greetingMessage">ยินดีต้อนรับเข้าสู่โปรไฟล์ของภู่</p>
+        </div>
       </section>
 
       <!-- Section: Skills -->
       <section id="skills" class="content-card">
-        <h2>Skills</h2>
-        <ul class="skills-list">
-          <li>HTML / CSS</li>
-          <li>JavaScript</li>
-          <li>Responsive Web Design</li>
-          <li>การคิดวิเคราะห์และแก้ปัญหา</li>
-        </ul>
+        <h2>💻 ทักษะและความสามารถ (Skills)</h2>
+        <div class="skills-grid">
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>HTML / CSS</span>
+              <span>85%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" style="width: 85%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>JavaScript</span>
+              <span>75%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" style="width: 75%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>Responsive Web Design</span>
+              <span>80%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" style="width: 80%"></div></div>
+          </div>
+          <div class="skill-item">
+            <div class="skill-header">
+              <span>การคิดวิเคราะห์และแก้ปัญหา</span>
+              <span>85%</span>
+            </div>
+            <div class="progress-bar"><div class="progress" style="width: 85%"></div></div>
+          </div>
+        </div>
       </section>
 
       <!-- Section: Projects -->
       <section id="projects" class="content-card">
-        <h2>Projects</h2>
+        <h2>🚀 ผลงานและโปรเจกต์ (Projects)</h2>
+
+        <!-- ปุ่มเลือกหมวดหมู่ผลงาน (Project Filters) -->
+        <div class="project-filters">
+          <button type="button" class="filter-btn active" data-filter="all">ทั้งหมด (All)</button>
+          <button type="button" class="filter-btn" data-filter="web">เว็บไซต์ (Web)</button>
+          <button type="button" class="filter-btn" data-filter="app">แอปพลิเคชัน (App)</button>
+          <button type="button" class="filter-btn" data-filter="design">การออกแบบ (Design)</button>
+        </div>
+
         <div class="projects-grid">
-          <div class="project-item">
-            <h3>Web Profile Page</h3>
-            <p>เว็บไซต์แนะนำตัวเอง พัฒนาด้วย HTML, CSS และ JavaScript</p>
+          <div class="project-item" data-category="web">
+            <div class="project-header">
+              <h3>Web Profile Page</h3>
+              <span class="category-badge">Web</span>
+            </div>
+            <p>เว็บไซต์แนะนำตัวเอง พัฒนาด้วย HTML, CSS และ JavaScript รองรับการแสดงผลทุกหน้าจอ</p>
+            <div class="tags">
+              <span class="tag">HTML</span> <span class="tag">CSS</span> <span class="tag">JavaScript</span>
+            </div>
+            <button type="button" class="btn-detail view-detail-btn" data-id="1">🔍 ดูรายละเอียด</button>
           </div>
-          <div class="project-item">
-            <h3>Student Project 1</h3>
-            <p>รายละเอียดผลงานหรือโปรเจกต์การเรียนที่เคยทำ</p>
+
+          <div class="project-item" data-category="web">
+            <div class="project-header">
+              <h3>Web Service Cost Estimator</h3>
+              <span class="category-badge">Web</span>
+            </div>
+            <p>ระบบประมาณค่าบริการพัฒนาเว็บไซต์ คำนวณราคาทันทีพร้อมออปชันเสริม</p>
+            <div class="tags">
+              <span class="tag">Interactive UI</span> <span class="tag">JS Logic</span>
+            </div>
+            <button type="button" class="btn-detail view-detail-btn" data-id="2">🔍 ดูรายละเอียด</button>
+          </div>
+
+          <div class="project-item" data-category="app">
+            <div class="project-header">
+              <h3>Mobile Application Project</h3>
+              <span class="category-badge">App</span>
+            </div>
+            <p>โครงงานพัฒนาแอปพลิเคชันมือถือ ออกแบบหน้าจอ UI และเชื่อมต่อข้อมูล</p>
+            <div class="tags">
+              <span class="tag">Mobile App</span> <span class="tag">App Inventor</span>
+            </div>
+            <button type="button" class="btn-detail view-detail-btn" data-id="3">🔍 ดูรายละเอียด</button>
+          </div>
+
+          <div class="project-item" data-category="design">
+            <div class="project-header">
+              <h3>Graphic & Poster Design</h3>
+              <span class="category-badge">Design</span>
+            </div>
+            <p>ผลงานการออกแบบสื่อประชาสัมพันธ์ โปสเตอร์ และกราฟิกสำหรับสื่อดิจิทัล</p>
+            <div class="tags">
+              <span class="tag">Canva</span> <span class="tag">Photoshop</span> <span class="tag">UI Design</span>
+            </div>
+            <button type="button" class="btn-detail view-detail-btn" data-id="4">🔍 ดูรายละเอียด</button>
           </div>
         </div>
       </section>
+
+      <!-- Section: Cost Estimator (ฟีเจอร์พัฒนาเพิ่มเติม รายการที่ 1) -->
+      <section id="estimator" class="content-card estimator-card">
+        <h2>💰 ระบบประมาณค่าบริการพัฒนาเว็บไซต์</h2>
+        <p class="subtitle">ราคาพื้นฐานเริ่มต้นหน้าละ <strong>500</strong> บาท</p>
+
+        <form id="estimatorForm" onsubmit="return false;">
+          <div class="form-group">
+            <label for="pageCount">จำนวนหน้าที่ต้องการจัดทำ (หน้า):</label>
+            <input type="number" id="pageCount" min="1" max="100" value="1" required />
+          </div>
+
+          <div class="form-group">
+            <label>บริการเสริมเพิ่มเติม:</label>
+            <div class="checkbox-group">
+              <label><input type="checkbox" id="optResponsive" checked /> ออกแบบ Responsive ทุกหน้าจอ (+300 บ.)</label>
+              <label><input type="checkbox" id="optSeo" /> วางโครงสร้าง SEO พื้นฐาน (+500 บ.)</label>
+            </div>
+          </div>
+
+          <div class="estimator-buttons">
+            <button type="button" id="calcBtn" class="btn-primary">คำนวณราคา</button>
+            <button type="button" id="resetBtn" class="btn-secondary">รีเซ็ต</button>
+          </div>
+        </form>
+
+        <div id="result" class="estimator-result hidden"></div>
+      </section>
+
+      <!-- Section: Contact Form (ฟีเจอร์ 02 Contact Form) -->
+      <section id="contact" class="content-card contact-card">
+        <h2>📬 ติดต่อเรา (Contact Me)</h2>
+        <p class="subtitle">หากคุณมีข้อสงสัย หรือต้องการติดต่องาน สามารถส่งข้อความได้ผ่านแบบฟอร์มด้านล่างนี้</p>
+
+        <form id="contactForm" novalidate>
+          <div class="form-group">
+            <label for="contactName">ชื่อ-นามสกุล <span class="required">*</span></label>
+            <input type="text" id="contactName" placeholder="เช่น สมชาย ใจดี" required />
+            <small class="error-msg" id="nameError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactEmail">อีเมล <span class="required">*</span></label>
+            <input type="email" id="contactEmail" placeholder="เช่น user@example.com" required />
+            <small class="error-msg" id="emailError"></small>
+          </div>
+
+          <div class="form-group">
+            <label for="contactMessage">ข้อความ <span class="required">*</span></label>
+            <textarea id="contactMessage" rows="4" placeholder="พิมพ์ข้อความที่คุณต้องการติดต่อที่นี่..." required></textarea>
+            <small class="error-msg" id="messageError"></small>
+          </div>
+
+          <button type="submit" class="btn-primary" id="sendMsgBtn">✉️ ส่งข้อความ</button>
+        </form>
+
+        <div id="contactSuccess" class="contact-success hidden"></div>
+      </section>
     </main>
-<!DOCTYPE html>
-<html lang="th">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>My Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-</head>
-<body>
 
-    <h1>My Portfolio</h1>
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 ญานิศา โรยนรินทร์ (ภู่) - รหัสนักศึกษา 68219010005. All Rights Reserved.</p>
+    </footer>
 
-    <h2 id="welcome"></h2>
-
-    <section class="estimator">
-        <h2>ระบบประมาณค่าบริการพัฒนาเว็บไซต์</h2>
-        <p>ราคาค่าพัฒนาเว็บไซต์หน้าละ 500 บาท</p>
-
-        <button onclick="calculateCost()">คำนวณราคา</button>
-
-        <div id="result"></div>
-    </section>
-
-    <script src="script.js"></script>
-</body>
-</html>
+    <!-- Modal: รายละเอียดผลงาน (ฟีเจอร์ 04 Project Details) -->
+    <div id="projectModal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-content">
+        <button type="button" class="modal-close-btn" id="closeModalBtn" aria-label="ปิดหน้าต่าง">&times;</button>
+        <div class="modal-body">
+          <div class="modal-image-container" id="modalImageContainer"></div>
+          <div class="modal-info">
+            <div class="modal-header-info">
+              <span class="category-badge" id="modalCategory">Web</span>
+              <h2 id="modalTitle">ชื่อผลงาน</h2>
+            </div>
+            <p id="modalDescription">คำอธิบายรายละเอียดผลงาน</p>
+            <div class="modal-tags-group">
+              <strong>เทคโนโลยี/ทักษะที่ใช้:</strong>
+              <div class="tags" id="modalTags"></div>
+            </div>
+            <div class="modal-actions">
+              <button type="button" class="btn-secondary" id="modalCloseActionBtn">ปิดหน้าต่าง</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </body>
 </html>
