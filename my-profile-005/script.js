@@ -23,14 +23,16 @@ document.addEventListener('DOMContentLoaded', function () {
   const navLinks = document.querySelectorAll('.nav-links a');
   navLinks.forEach((link) => {
     link.addEventListener('click', function (e) {
-      e.preventDefault();
       const targetId = this.getAttribute('href');
-      const targetSection = document.querySelector(targetId);
+      if (targetId && targetId.startsWith('#')) {
+        e.preventDefault();
+        const targetSection = document.querySelector(targetId);
 
-      if (targetSection) {
-        targetSection.scrollIntoView({
-          behavior: 'smooth',
-        });
+        if (targetSection) {
+          targetSection.scrollIntoView({
+            behavior: 'smooth',
+          });
+        }
       }
     });
   });
@@ -423,4 +425,59 @@ document.addEventListener('DOMContentLoaded', function () {
       closeProjectModal();
     }
   });
+
+  // ==========================================
+  // 9. แบบฟอร์มสมัครสมาชิก (Registration Form - register.html)
+  // ==========================================
+  const registerForm = document.getElementById('registerForm');
+  const registerSuccess = document.getElementById('registerSuccess');
+
+  if (registerForm && registerSuccess) {
+    registerForm.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const fullname = document.getElementById('regFullname').value.trim();
+      const email = document.getElementById('regEmail').value.trim();
+      const phone = document.getElementById('regPhone').value.trim();
+      const birthdate = document.getElementById('regBirthdate').value;
+      const genderChecked = registerForm.querySelector('input[name="gender"]:checked');
+      const gender = genderChecked ? genderChecked.value : '-';
+      const hobbyChecked = registerForm.querySelectorAll('input[name="hobbies"]:checked');
+      const hobbies = Array.from(hobbyChecked).map((cb) => cb.value);
+      const education = document.getElementById('regEducation').value;
+
+      registerSuccess.innerHTML = '';
+      const heading = document.createElement('strong');
+      heading.textContent = '🎉 สมัครสมาชิกสำเร็จ!';
+
+      const details = document.createElement('div');
+      details.style.marginTop = '8px';
+
+      const rows = [
+        `ชื่อ-นามสกุล: ${fullname}`,
+        `อีเมล: ${email}`,
+        `เบอร์โทรศัพท์: ${phone}`,
+        `วันเดือนปีเกิด: ${birthdate}`,
+        `เพศ: ${gender}`,
+        `งานอดิเรก: ${hobbies.length > 0 ? hobbies.join(', ') : 'ไม่ได้ระบุ'}`,
+        `ระดับการศึกษา: ${education}`,
+      ];
+
+      rows.forEach((line) => {
+        const p = document.createElement('p');
+        p.textContent = `• ${line}`;
+        details.appendChild(p);
+      });
+
+      registerSuccess.appendChild(heading);
+      registerSuccess.appendChild(details);
+      registerSuccess.classList.remove('hidden');
+      registerSuccess.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    registerForm.addEventListener('reset', function () {
+      registerSuccess.classList.add('hidden');
+      registerSuccess.innerHTML = '';
+    });
+  }
 });

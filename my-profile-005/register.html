@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>สมัครสมาชิก - My Profile ญานิศา โรยนรินทร์</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <!-- Header & Navigation -->
+    <header class="navbar">
+      <div class="logo"><a href="index.html" class="logo-link">🌸 My Profile</a></div>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="index.html#about">About Me</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#projects">Projects</a></li>
+          <li><a href="index.html#estimator">ประมาณการราคา</a></li>
+          <li><a href="index.html#contact">ติดต่อเรา</a></li>
+          <li><a href="register.html" class="nav-register active">สมัครสมาชิก</a></li>
+        </ul>
+      </nav>
+      <button id="themeToggle" class="theme-btn" title="เปลี่ยนธีม มืด/สว่าง">🌙 โหมดมืด</button>
+    </header>
+
+    <main class="container">
+      <!-- Section: Registration Form -->
+      <section id="register" class="content-card register-card">
+        <h1>📝 สมัครสมาชิก (Register)</h1>
+        <p class="subtitle center-text">
+          กรุณากรอกข้อมูลส่วนตัวด้านล่างให้ครบถ้วนเพื่อลงทะเบียนเข้าใช้งานระบบ Portfolio
+        </p>
+
+        <form id="registerForm">
+          <!-- 1. ชื่อ-นามสกุล (text) -->
+          <div class="form-group">
+            <label for="regFullname">ชื่อ-นามสกุล <span class="required">*</span></label>
+            <input
+              type="text"
+              id="regFullname"
+              name="fullname"
+              placeholder="กรอกชื่อและนามสกุล เช่น ญานิศา โรยนรินทร์"
+              required
+            />
+          </div>
+
+          <!-- 2. อีเมล (email) และ 3. รหัสผ่าน (password) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regEmail">อีเมล <span class="required">*</span></label>
+              <input
+                type="email"
+                id="regEmail"
+                name="email"
+                placeholder="เช่น user@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regPassword">รหัสผ่าน <span class="required">*</span></label>
+              <input
+                type="password"
+                id="regPassword"
+                name="password"
+                placeholder="กำหนดรหัสผ่านอย่างน้อย 6 ตัวอักษร"
+                minlength="6"
+                required
+              />
+            </div>
+          </div>
+
+          <!-- 4. เบอร์โทรศัพท์ (tel) และ 5. วันเดือนปีเกิด (date) -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="regPhone">เบอร์โทรศัพท์ <span class="required">*</span></label>
+              <input
+                type="tel"
+                id="regPhone"
+                name="phone"
+                placeholder="เช่น 0812345678"
+                pattern="[0-9]{9,10}"
+                title="กรุณากรอกเบอร์โทรศัพท์ตัวเลข 9-10 หลัก"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="regBirthdate">วันเดือนปีเกิด <span class="required">*</span></label>
+              <input type="date" id="regBirthdate" name="birthdate" required />
+            </div>
+          </div>
+
+          <!-- 6. เพศ (radio) -->
+          <div class="form-group">
+            <label class="group-label">เพศ <span class="required">*</span></label>
+            <div class="option-group radio-group">
+              <label class="option-item" for="genderFemale">
+                <input type="radio" id="genderFemale" name="gender" value="หญิง" required />
+                <span>หญิง</span>
+              </label>
+              <label class="option-item" for="genderMale">
+                <input type="radio" id="genderMale" name="gender" value="ชาย" />
+                <span>ชาย</span>
+              </label>
+              <label class="option-item" for="genderOther">
+                <input type="radio" id="genderOther" name="gender" value="อื่นๆ" />
+                <span>อื่นๆ</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 7. งานอดิเรก (checkbox) -->
+          <div class="form-group">
+            <label class="group-label">งานอดิเรก (เลือกได้มากกว่า 1 ข้อ)</label>
+            <div class="option-group checkbox-inline-group">
+              <label class="option-item" for="hobbyReading">
+                <input type="checkbox" id="hobbyReading" name="hobbies" value="อ่านหนังสือ" />
+                <span>อ่านหนังสือ</span>
+              </label>
+              <label class="option-item" for="hobbyMusic">
+                <input type="checkbox" id="hobbyMusic" name="hobbies" value="ฟังเพลง" />
+                <span>ฟังเพลง</span>
+              </label>
+              <label class="option-item" for="hobbySports">
+                <input type="checkbox" id="hobbySports" name="hobbies" value="เล่นกีฬา" />
+                <span>เล่นกีฬา</span>
+              </label>
+              <label class="option-item" for="hobbyCoding">
+                <input type="checkbox" id="hobbyCoding" name="hobbies" value="เขียนโปรแกรม" />
+                <span>เขียนโปรแกรม</span>
+              </label>
+              <label class="option-item" for="hobbyDesign">
+                <input type="checkbox" id="hobbyDesign" name="hobbies" value="วาดรูป / ออกแบบ" />
+                <span>วาดรูป / ออกแบบ</span>
+              </label>
+            </div>
+          </div>
+
+          <!-- 8. ระดับการศึกษา (select และ option) -->
+          <div class="form-group">
+            <label for="regEducation">ระดับการศึกษา <span class="required">*</span></label>
+            <select id="regEducation" name="education" required>
+              <option value="">-- กรุณาเลือกระดับการศึกษา --</option>
+              <option value="มัธยมศึกษาตอนต้น">มัธยมศึกษาตอนต้น</option>
+              <option value="มัธยมศึกษาตอนปลาย / ปวช.">มัธยมศึกษาตอนปลาย / ปวช.</option>
+              <option value="ปวส. / อนุปริญญา">ปวส. / อนุปริญญา</option>
+              <option value="ปริญญาตรี">ปริญญาตรี</option>
+              <option value="ปริญญาโท / สูงกว่า">ปริญญาโท / สูงกว่า</option>
+            </select>
+          </div>
+
+          <!-- ปุ่ม Submit และ Reset -->
+          <div class="form-actions">
+            <button type="submit" id="registerSubmitBtn" class="btn-primary">✅ สมัครสมาชิก</button>
+            <button type="reset" id="registerResetBtn" class="btn-secondary">🔄 ล้างข้อมูล</button>
+          </div>
+        </form>
+
+        <!-- กล่องแสดงผลการสมัครสมาชิก -->
+        <div id="registerSuccess" class="contact-success hidden"></div>
+
+        <div class="back-home">
+          <a href="index.html" class="back-link">← กลับสู่หน้าหลัก (My Profile)</a>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+      <p>&copy; 2026 ญานิศา โรยนรินทร์ (ภู่) - รหัสนักศึกษา 68219010005. All Rights Reserved.</p>
+    </footer>
+  </body>
+</html>
